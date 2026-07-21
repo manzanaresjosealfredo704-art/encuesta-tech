@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta Tech 2026 - Windows & Micro:bit</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+
+  body {
+    background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* Capa oscura sobre el fondo */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0078D4, #00A4EF);
+    color: white;
+    padding: 30px;
+    text-align: center;
+  }
+  .header h1 { font-size: 28px; margin-bottom: 8px; }
+  .header p { opacity: 0.9; }
+
+  .progress-bar {
+    height: 6px;
+    background: #e0e0e0;
+  }
+  .progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0078D4, #00A4EF);
+    transition: width 0.4s ease;
+  }
+
+  .content { padding: 30px; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    color: #0078D4;
+    margin: 20px 0 15px 0;
+    border-bottom: 2px solid #0078D4;
+    padding-bottom: 8px;
+  }
+
+  .question-card {
+    background: #f8f9fa;
+    border-left: 4px solid #0078D4;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+  }
+  .question-card:hover { transform: translateX(5px); }
+
+  .question-card p {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #333;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .option:hover { border-color: #0078D4; background: #E5F1FB; }
+  .option input { margin-right: 12px; transform: scale(1.2); }
+
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #0078D4, #00A4EF);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.2s;
+  }
+  .btn-submit:hover { transform: scale(1.02); }
+
+  .result-box {
+    display: none;
+    background: #D1E7DD;
+    border: 1px solid #0f5132;
+    color: #0f5132;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 22px; }
+    .content { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>📊 Encuesta Tecnológica 2026</h1>
+    <p>Opina sobre Windows y Micro:bit | Toma 2 minutos</p>
+  </div>
+
+  <div class="progress-bar"><div class="progress" id="progress"></div></div>
+
+  <div class="content">
+    <form id="surveyForm">
+      
+      <!-- SECCION WINDOWS -->
+      <div class="section-title">🪟 Sobre Windows</div>
+
+      <div class="question-card">
+        <p>1. ¿Qué versión de Windows usas actualmente?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="w1" value="Windows 11" required> Windows 11</label>
+          <label class="option"><input type="radio" name="w1" value="Windows 10"> Windows 10</label>
+          <label class="option"><input type="radio" name="w1" value="Otro"> Otro / No uso Windows</label>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p>2. ¿Qué es lo que más valoras de Windows?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="w2" value="Compatibilidad" required> Compatibilidad con programas</label>
+          <label class="option"><input type="radio" name="w2" value="Interfaz"> Diseño e Interfaz</label>
+          <label class="option"><input type="radio" name="w2" value="Gaming"> Rendimiento en Juegos</label>
+          <label class="option"><input type="radio" name="w2" value="Productividad"> Herramientas de Productividad</label>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p>3. Del 1 al 5, ¿Qué tan satisfecho estás con Windows?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="w3" value="1" required> 1 - Muy insatisfecho</label>
+          <label class="option"><input type="radio" name="w3" value="2"> 2</label>
+          <label class="option"><input type="radio" name="w3" value="3"> 3 - Neutral</label>
+          <label class="option"><input type="radio" name="w3" value="4"> 4</label>
+          <label class="option"><input type="radio" name="w3" value="5"> 5 - Muy satisfecho</label>
+        </div>
+      </div>
+
+      <!-- SECCION MICRO:BIT -->
+      <div class="section-title">🔴 Sobre Micro:bit</div>
+
+      <div class="question-card">
+        <p>4. ¿Has usado Micro:bit antes?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="m1" value="Si" required> Sí, en clases</label>
+          <label class="option"><input type="radio" name="m1" value="Proyecto"> Sí, en proyectos personales</label>
+          <label class="option"><input type="radio" name="m1" value="No"> No, pero me interesa</label>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p>5. ¿Qué proyecto te gustaría hacer con Micro:bit?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="m2" value="Robot" required> Robot / Coche</label>
+          <label class="option"><input type="radio" name="m2" value="IoT"> Estación Meteorológica IoT</label>
+          <label class="option"><input type="radio" name="m2" value="Juego"> Videojuego</label>
+          <label class="option"><input type="radio" name="m2" value="Wearable"> Wearable / Ropa inteligente</label>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <p>6. ¿Qué lenguaje usarías para programarlo?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="m3" value="Blocks" required> MakeCode con Bloques</label>
+          <label class="option"><input type="radio" name="m3" value="Python"> MicroPython</label>
+          <label class="option"><input type="radio" name="m3" value="JS"> JavaScript</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Enviar Respuestas ✅</button>
+    </form>
+
+    <div id="result" class="result-box"></div>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById('surveyForm');
+const progress = document.getElementById('progress');
+const totalQuestions = 6;
+
+// Barra de progreso
+form.addEventListener('change', () => {
+  const answered = new Set();
+  new FormData(form).forEach((val, key) => answered.add(key));
+  const percent = (answered.size / totalQuestions) * 100;
+  progress.style.width = percent + '%';
+});
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+
+  // Guardar
+  localStorage.setItem('encuestaTech2026', JSON.stringify(data));
+
+  // Mostrar resultado
+  let html = '<h3>🎉 ¡Gracias por participar!</h3><p>Tus respuestas fueron guardadas:</p><ul style="margin-top:10px;">';
+  for(let key in data) {
+    html += `<li><b>${key}</b>: ${data[key]}</li>`;
+  }
+  html += '</ul>';
+  
+  document.getElementById('result').innerHTML = html;
+  document.getElementById('result').style.display = 'block';
+  progress.style.width = '100%';
+  form.reset();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+</script>
+
+</body>
+</html>
